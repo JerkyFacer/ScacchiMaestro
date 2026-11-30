@@ -1,0 +1,25 @@
+{
+  "name": "scacchi-maestro",
+  "version": "1.0.0",
+  "description": "Scacchi 2D contro la CPU con scuola di scacchi e Maestro virtuale. Funziona offline.",
+  "main": "electron/main.js",
+  "author": "Scacchi Maestro",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "test": "node tools/test-core.js && node tools/validate.js --quick"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0"
+  },
+  "build": {
+    "appId": "it.scacchimaestro.app",
+    "productName": "Scacchi Maestro",
+    "directories": { "output": "dist" },
+    "files": ["index.html", "manifest.webmanifest", "sw.js", "css/**", "js/**", "icons/**", "electron/**"],
+    "win": { "icon": "icons/icon-512.png", "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Scacchi Maestro" }
+  }
+}
